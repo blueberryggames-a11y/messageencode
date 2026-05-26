@@ -8,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
     --bg: #0e0e0f;
     --surface: #161617;
@@ -23,7 +22,6 @@
     --mono: 'DM Mono', monospace;
     --sans: 'DM Sans', sans-serif;
   }
-
   body {
     background: var(--bg);
     color: var(--text);
@@ -35,16 +33,8 @@
     justify-content: center;
     padding: 2rem 1rem;
   }
-
-  .wrap {
-    width: 100%;
-    max-width: 520px;
-  }
-
-  header {
-    margin-bottom: 3rem;
-  }
-
+  .wrap { width: 100%; max-width: 520px; }
+  header { margin-bottom: 3rem; }
   header h1 {
     font-family: var(--mono);
     font-weight: 300;
@@ -53,7 +43,6 @@
     color: var(--accent);
     text-transform: lowercase;
   }
-
   header p {
     font-size: 0.75rem;
     color: var(--muted);
@@ -61,14 +50,11 @@
     font-weight: 300;
     letter-spacing: 0.05em;
   }
-
   .tabs {
     display: flex;
-    gap: 0;
     margin-bottom: 1.75rem;
     border-bottom: 1px solid var(--border);
   }
-
   .tab {
     font-family: var(--mono);
     font-size: 0.75rem;
@@ -83,30 +69,19 @@
     position: relative;
     transition: color 0.15s;
   }
-
   .tab::after {
     content: '';
     position: absolute;
-    bottom: -1px;
-    left: 0;
-    right: 0;
+    bottom: -1px; left: 0; right: 0;
     height: 1px;
     background: var(--accent);
     transform: scaleX(0);
     transition: transform 0.2s;
   }
-
-  .tab.active {
-    color: var(--accent);
-  }
-
-  .tab.active::after {
-    transform: scaleX(1);
-  }
-
+  .tab.active { color: var(--accent); }
+  .tab.active::after { transform: scaleX(1); }
   .panel { display: none; }
   .panel.active { display: block; }
-
   label {
     display: block;
     font-family: var(--mono);
@@ -116,7 +91,6 @@
     text-transform: lowercase;
     margin-bottom: 0.5rem;
   }
-
   textarea {
     width: 100%;
     background: var(--surface);
@@ -132,22 +106,14 @@
     outline: none;
     transition: border-color 0.15s;
   }
-
-  textarea:focus {
-    border-color: var(--border-hover);
-  }
-
+  textarea:focus { border-color: var(--border-hover); }
   textarea.mono {
     font-family: var(--mono);
     font-size: 0.72rem;
     color: var(--muted);
     letter-spacing: 0.03em;
   }
-
-  textarea[readonly] {
-    cursor: default;
-  }
-
+  textarea[readonly] { cursor: default; }
   .btn {
     font-family: var(--mono);
     font-size: 0.72rem;
@@ -162,10 +128,9 @@
     transition: background 0.15s, transform 0.1s;
     margin-top: 0.85rem;
   }
-
   .btn:hover { background: var(--accent-dim); }
   .btn:active { transform: scale(0.98); }
-
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .btn-ghost {
     background: transparent;
     color: var(--muted);
@@ -179,9 +144,7 @@
     cursor: pointer;
     transition: color 0.15s, border-color 0.15s;
   }
-
   .btn-ghost:hover { color: var(--text); border-color: var(--border-hover); }
-
   .output-header {
     display: flex;
     align-items: center;
@@ -189,7 +152,6 @@
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
   }
-
   .status {
     display: flex;
     align-items: center;
@@ -199,28 +161,46 @@
     letter-spacing: 0.12em;
     margin-top: 0.85rem;
   }
-
-  .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
+  .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
   .dot.green { background: var(--success); }
   .dot.red { background: var(--danger); }
-
+  .dot.yellow { background: #f5d664; }
   .status.ok { color: var(--success); }
   .status.err { color: var(--danger); }
-
-  .divider {
-    height: 1px;
-    background: var(--border);
-    margin: 1.75rem 0;
-  }
-
+  .status.loading { color: #f5d664; }
+  .divider { height: 1px; background: var(--border); margin: 1.75rem 0; }
   .hidden { display: none !important; }
-
+  #loadingOverlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    z-index: 100;
+    transition: opacity 0.4s;
+  }
+  #loadingOverlay span {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+  .spinner {
+    width: 20px; height: 20px;
+    border: 1.5px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade { animation: fadeIn 0.2s ease; }
   footer {
     margin-top: 3rem;
     font-family: var(--mono);
@@ -229,13 +209,6 @@
     letter-spacing: 0.1em;
     text-align: center;
   }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .fade { animation: fadeIn 0.2s ease; }
-
   ::selection { background: var(--accent); color: var(--bg); }
   ::-webkit-scrollbar { width: 4px; }
   ::-webkit-scrollbar-track { background: var(--surface); }
@@ -243,6 +216,12 @@
 </style>
 </head>
 <body>
+
+<div id="loadingOverlay">
+  <div class="spinner"></div>
+  <span>loading cipher…</span>
+</div>
+
 <div class="wrap">
   <header>
     <h1>// cipher</h1>
@@ -258,13 +237,13 @@
   <div id="panel-encode" class="panel active">
     <label>message</label>
     <textarea id="plainInput" rows="5" placeholder="type your secret message here…"></textarea>
-    <button class="btn" onclick="doEncode()">encode →</button>
+    <button class="btn" id="encodeBtn" onclick="doEncode()">encode →</button>
 
     <div id="encodeOut" class="hidden">
       <div class="divider"></div>
       <div class="output-header">
         <label style="margin:0;">encoded</label>
-        <button class="btn-ghost" onclick="copy('cipherOut', this)">copy</button>
+        <button class="btn-ghost" onclick="copyEl('cipherOut', this)">copy</button>
       </div>
       <textarea id="cipherOut" class="mono" rows="6" readonly></textarea>
       <div class="status ok fade">
@@ -278,13 +257,13 @@
   <div id="panel-decode" class="panel">
     <label>encoded message</label>
     <textarea id="cipherInput" class="mono" rows="6" placeholder="paste encoded message here…"></textarea>
-    <button class="btn" onclick="doDecode()">decode →</button>
+    <button class="btn" id="decodeBtn" onclick="doDecode()">decode →</button>
 
     <div id="decodeOut" class="hidden">
       <div class="divider"></div>
       <div class="output-header">
         <label style="margin:0;">message</label>
-        <button class="btn-ghost" onclick="copy('plainOut', this)">copy</button>
+        <button class="btn-ghost" onclick="copyEl('plainOut', this)">copy</button>
       </div>
       <textarea id="plainOut" rows="5" readonly></textarea>
       <div class="status ok fade">
@@ -298,110 +277,135 @@
       <span>decryption failed — wrong key or corrupted message</span>
     </div>
   </div>
-
 </div>
 
 <footer>only those with this page can read these messages</footer>
 
-<script>
-// ─── HARDCODED SECRET — change this to your own shared passphrase ───────────
-const SECRET = "xK9#mP2$vL7@nQ4&wR1!jT6^bY3*hF8";
-// ────────────────────────────────────────────────────────────────────────────
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js";
+  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-firestore.js";
 
-const enc = new TextEncoder();
-const dec = new TextDecoder();
+  const firebaseConfig = {
+    apiKey: "AIzaSyC_nECJ5a92sNvpX2n7GlRjTyk1YhsKFLk",
+    authDomain: "keys-7b6e7.firebaseapp.com",
+    projectId: "keys-7b6e7",
+    storageBucket: "keys-7b6e7.firebasestorage.app",
+    messagingSenderId: "706251296100",
+    appId: "1:706251296100:web:51c40dc0c7c6e95c777e71",
+    measurementId: "G-STQ7B3K6VN"
+  };
 
-function b64e(buf) {
-  return btoa(String.fromCharCode(...new Uint8Array(buf)))
-    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
-}
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
 
-function b64d(str) {
-  str = str.replace(/-/g, '+').replace(/_/g, '/');
-  while (str.length % 4) str += '=';
-  return Uint8Array.from(atob(str), c => c.charCodeAt(0));
-}
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  let SECRET = null;
 
-async function deriveKey(salt) {
-  const raw = await crypto.subtle.importKey('raw', enc.encode(SECRET), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey(
-    { name: 'PBKDF2', salt, iterations: 480000, hash: 'SHA-512' },
-    raw,
-    { name: 'AES-GCM', length: 256 },
-    false,
-    ['encrypt', 'decrypt']
-  );
-}
-
-async function doEncode() {
-  const msg = document.getElementById('plainInput').value.trim();
-  if (!msg) return;
-
-  const salt = crypto.getRandomValues(new Uint8Array(32));
-  const iv   = crypto.getRandomValues(new Uint8Array(16));
-  const key  = await deriveKey(salt);
-
-  const payload = enc.encode(JSON.stringify({
-    m: msg,
-    ts: Date.now(),
-    v: 3
-  }));
-
-  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, tagLength: 128 }, key, payload);
-
-  const out = b64e(salt) + '.' + b64e(iv) + '.' + b64e(ct);
-  document.getElementById('cipherOut').value = out;
-  document.getElementById('encodeOut').classList.remove('hidden');
-  document.getElementById('encodeOut').classList.add('fade');
-}
-
-async function doDecode() {
-  const raw = document.getElementById('cipherInput').value.trim();
-  document.getElementById('decodeOut').classList.add('hidden');
-  document.getElementById('decodeErr').classList.add('hidden');
-
-  if (!raw) return;
-
-  try {
-    const parts = raw.split('.');
-    if (parts.length !== 3) throw new Error('bad format');
-
-    const salt = b64d(parts[0]);
-    const iv   = b64d(parts[1]);
-    const ct   = b64d(parts[2]);
-    const key  = await deriveKey(salt);
-
-    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, tagLength: 128 }, key, ct);
-    const parsed = JSON.parse(dec.decode(pt));
-
-    document.getElementById('plainOut').value = parsed.m;
-    document.getElementById('decodeOut').classList.remove('hidden');
-    document.getElementById('decodeOut').classList.add('fade');
-  } catch(e) {
-    document.getElementById('decodeErr').classList.remove('hidden');
+  // ── Fetch key from Firestore ─────────────────────────────────────────────
+  async function loadKey() {
+    try {
+      const snap = await getDoc(doc(db, "encryption", "key"));
+      if (!snap.exists()) throw new Error("key doc missing");
+      SECRET = snap.data().key;
+      hideOverlay();
+    } catch (e) {
+      document.querySelector("#loadingOverlay span").textContent = "failed to load — check connection";
+      document.querySelector(".spinner").style.borderTopColor = "var(--danger)";
+      console.error(e);
+    }
   }
-}
 
-function setTab(t) {
-  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.querySelector(`.tab:${t === 'encode' ? 'first-child' : 'last-child'}`).classList.add('active');
-  document.getElementById('panel-' + t).classList.add('active');
-}
+  function hideOverlay() {
+    const o = document.getElementById("loadingOverlay");
+    o.style.opacity = "0";
+    setTimeout(() => o.style.display = "none", 400);
+  }
 
-async function copy(id, btn) {
-  await navigator.clipboard.writeText(document.getElementById(id).value);
-  const orig = btn.textContent;
-  btn.textContent = 'copied!';
-  setTimeout(() => btn.textContent = orig, 1500);
-}
+  // ── Crypto helpers ───────────────────────────────────────────────────────
+  function b64e(buf) {
+    return btoa(String.fromCharCode(...new Uint8Array(buf)))
+      .replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+  }
+  function b64d(str) {
+    str = str.replace(/-/g,'+').replace(/_/g,'/');
+    while (str.length % 4) str += '=';
+    return Uint8Array.from(atob(str), c => c.charCodeAt(0));
+  }
+  async function deriveKey(salt) {
+    const raw = await crypto.subtle.importKey('raw', enc.encode(SECRET), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt, iterations: 480000, hash: 'SHA-512' },
+      raw,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['encrypt', 'decrypt']
+    );
+  }
 
-document.getElementById('plainInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter' && e.metaKey) doEncode();
-});
-document.getElementById('cipherInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter' && e.metaKey) doDecode();
-});
+  // ── Encode ───────────────────────────────────────────────────────────────
+  window.doEncode = async function() {
+    if (!SECRET) return;
+    const msg = document.getElementById('plainInput').value.trim();
+    if (!msg) return;
+    const salt = crypto.getRandomValues(new Uint8Array(32));
+    const iv   = crypto.getRandomValues(new Uint8Array(16));
+    const key  = await deriveKey(salt);
+    const payload = enc.encode(JSON.stringify({ m: msg, ts: Date.now(), v: 3 }));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, tagLength: 128 }, key, payload);
+    document.getElementById('cipherOut').value = b64e(salt)+'.'+b64e(iv)+'.'+b64e(ct);
+    document.getElementById('encodeOut').classList.remove('hidden');
+    document.getElementById('encodeOut').classList.add('fade');
+  };
+
+  // ── Decode ───────────────────────────────────────────────────────────────
+  window.doDecode = async function() {
+    if (!SECRET) return;
+    const raw = document.getElementById('cipherInput').value.trim();
+    document.getElementById('decodeOut').classList.add('hidden');
+    document.getElementById('decodeErr').classList.add('hidden');
+    if (!raw) return;
+    try {
+      const parts = raw.split('.');
+      if (parts.length !== 3) throw new Error('bad format');
+      const salt = b64d(parts[0]);
+      const iv   = b64d(parts[1]);
+      const ct   = b64d(parts[2]);
+      const key  = await deriveKey(salt);
+      const pt   = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, tagLength: 128 }, key, ct);
+      const parsed = JSON.parse(dec.decode(pt));
+      document.getElementById('plainOut').value = parsed.m;
+      document.getElementById('decodeOut').classList.remove('hidden');
+      document.getElementById('decodeOut').classList.add('fade');
+    } catch(e) {
+      document.getElementById('decodeErr').classList.remove('hidden');
+    }
+  };
+
+  // ── UI helpers ───────────────────────────────────────────────────────────
+  window.setTab = function(t) {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab')[t === 'encode' ? 0 : 1].classList.add('active');
+    document.getElementById('panel-'+t).classList.add('active');
+  };
+
+  window.copyEl = async function(id, btn) {
+    await navigator.clipboard.writeText(document.getElementById(id).value);
+    const orig = btn.textContent;
+    btn.textContent = 'copied!';
+    setTimeout(() => btn.textContent = orig, 1500);
+  };
+
+  document.getElementById('plainInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.metaKey) window.doEncode();
+  });
+  document.getElementById('cipherInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.metaKey) window.doDecode();
+  });
+
+  loadKey();
 </script>
 </body>
 </html>
